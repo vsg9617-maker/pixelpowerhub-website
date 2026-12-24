@@ -26,6 +26,11 @@
   margin-bottom: 14px;
 }
 
+/* The card's first block sits flush with the card padding. */
+.terms-card > section:first-child {
+  margin-top: 0;
+}
+
 /* Effective date */
 .effective-date {
   font-size: 0.95rem;

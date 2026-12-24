@@ -185,7 +185,10 @@
   margin-bottom: 0;
 }
 
+/* The topic always starts a new line, so every card's meta block wraps in
+   the same place instead of depending on how long the date happens to be. */
 .blog-meta .blog-topic {
+  flex-basis: 100%;
   font-weight: 600;
   color: var(--primary);
 }
