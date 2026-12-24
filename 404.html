@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="noindex, follow" name="robots"/>
+<title>404 - Page Not Found — Pixel Power Hub</title>
+<!--
+  GitHub Pages serves this file for any missing address. It is deliberately
+  self-contained: the CSS is inline and the links are worked out in script,
+  because a 404 is shown at whatever address was typed, so neither relative
+  links nor a fixed "/assets/" path can be right on every host.
+-->
+<style>
+  :root {
+    --bg: #f4f6fb; --surface: #ffffff; --text: #0f172a; --muted: #475569;
+    --primary: #2563eb; --border: #e2e8f0;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #020617; --surface: #020617; --text: #e5e7eb; --muted: #94a3b8;
+            --primary: #60a5fa; --border: #1e293b; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    padding: 24px; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    line-height: 1.65; font-size: 16px;
+  }
+  main {
+    width: 100%; max-width: 600px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 16px; padding: 40px 32px; text-align: center;
+  }
+  .code { font-size: 4rem; font-weight: 800; color: var(--primary); margin: 0 0 8px; }
+  h1 { font-size: 1.6rem; margin: 0 0 16px; }
+  p { color: var(--muted); margin: 0 0 24px; }
+  ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  a {
+    display: inline-block; padding: 12px 18px; border-radius: 999px; text-decoration: none;
+    font-weight: 600; color: #ffffff; background: var(--primary);
+  }
+  a.secondary { background: transparent; color: var(--primary); border: 1px solid var(--primary); }
+  a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+</style>
+</head>
+<body>
+<main id="main-content">
+<p class="code">404</p>
+<h1>That page has vanished</h1>
+<p>The link you followed may be broken, or the page may have moved. Our tools and articles are all still here.</p>
+<ul id="links">
+<li><a id="home" href="./">Back to the home page</a></li>
+</ul>
+</main>
+<script>
+(function () {
+  // The site may be served from the domain root (pixelpowerhub.in) or from a
+  // sub-folder (a GitHub Pages project site lives at /<repo>/). The first
+  // path segment is the site root only when this page is a project site, so
+  // it is used as the base for the links below.
+  var first = location.pathname.split('/').filter(Boolean)[0] || '';
+  var base = first ? '/' + first + '/' : '/';
+  var pages = [
+    ['tools/', 'Browse the tools'],
+    ['blogs/', 'Read the blog'],
+    ['contact/', 'Contact us']
+  ];
+  var list = document.getElementById('links');
+  document.getElementById('home').href = base;
+  pages.forEach(function (page) {
+    var li = document.createElement('li');
+    var a = document.createElement('a');
+    a.className = 'secondary';
+    a.href = base + page[0];
+    a.textContent = page[1];
+    li.appendChild(a);
+    list.appendChild(li);
+  });
+})();
+</script>
+</body>
+</html>

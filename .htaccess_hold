@@ -1,0 +1,33 @@
+# Turn on the Rewriting Engine
+RewriteEngine On
+
+# 1. Force HTTPS (Standard for Hosting Raja)
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Redirect /index.html to the root (/)
+# This ensures pixelpowerhub.in/index.html becomes pixelpowerhub.in
+RewriteCond %{THE_REQUEST} /index\.html [NC]
+RewriteRule ^(.*)index\.html$ /$1 [L,R=301]
+
+# 3. Handle Clean URLs (Remove .html extension)
+# If a user types /about, the server looks for about.html internally
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.*)$ $1.html [NC,L]
+
+# 4. Define the 404 Error Page
+# When a link is invalid, show the content of /404/index.html
+ErrorDocument 404 /404/
+
+# 5. Directory Index
+# Ensures that pixelpowerhub.in/about/ loads the index.html inside it
+DirectoryIndex index.html
+
+
+# php -- BEGIN cPanel-generated handler, do not edit
+# Set the “ea-php83” package as the default “PHP” programming language.
+<IfModule mime_module>
+  AddHandler application/x-httpd-ea-php83___lsphp .php .php8 .phtml
+</IfModule>
+# php -- END cPanel-generated handler, do not edit

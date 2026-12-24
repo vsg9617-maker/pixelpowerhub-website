@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JAWS Accessibility Training — Registration | Pixel Power Hub</title>
+    <meta name="description" content="Register for Pixel Power Hub's 14-class JAWS Accessibility Training course: screen-reader navigation, reading modes, customization and troubleshooting for blind and low-vision learners."/>
+    <link rel="canonical" href="https://pixelpowerhub.in/courses/jaws-accessibility-training.html"/>
+    <style>
+
+        :root {
+            --bg-color: #0f172a; 
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent-color: #38bdf8;
+            --button-primary: #0ea5e9;
+            --button-hover: #0284c7;
+            --success: #10b981;
+            --error: #f43f5e;
+            --warning: #f59e0b;
+            --border-color: #334155;
+            --promo-bg: linear-gradient(135deg, #ec4899, #8b5cf6);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* Visible keyboard focus restored for screen reader / keyboard users */
+        :focus-visible { outline: 3px solid var(--accent-color); outline-offset: 2px; }
+
+        body {
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 750px;
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            position: relative;
+            border: 1px solid var(--border-color);
+        }
+
+        h1, h2, h3, h4 { color: var(--text-primary); margin-bottom: 15px; }
+        
+        /* The Secret Trigger: No user-select, looks completely normal */
+        h1 { 
+            font-size: 2.2rem; 
+            text-align: center; 
+            color: var(--accent-color); 
+            user-select: none;
+            cursor: default; 
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+        
+        h2 { font-size: 1.6rem; border-bottom: 2px solid var(--border-color); padding-bottom: 15px; margin-bottom: 25px; }
+        p { color: var(--text-secondary); margin-bottom: 15px; font-size: 1.05rem; }
+        ul { color: var(--text-secondary); padding-left: 20px; margin-bottom: 20px; font-size: 1.05rem; }
+        li { margin-bottom: 10px; }
+
+        .btn {
+            background-color: var(--button-primary);
+            color: white;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn:hover { background-color: var(--button-hover); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(14, 165, 233, 0.6); }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { background-color: #475569; cursor: not-allowed; transform: none; box-shadow: none; opacity: 0.7;}
+        
+        .btn-small {
+            width: auto;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            margin-top: 10px;
+            background-color: var(--border-color);
+            color: var(--text-primary);
+            box-shadow: none;
+        }
+        .btn-small:hover { background-color: #475569; transform: none; }
+        .btn-outline { background-color: transparent; border: 2px solid var(--border-color); }
+        .btn-outline:hover { background-color: var(--border-color); }
+        .btn-success { background-color: var(--success); }
+        .btn-success:hover { background-color: #059669; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+
+        .form-group { margin-bottom: 25px; position: relative; }
+        label { display: block; margin-bottom: 8px; font-weight: 600; color: var(--accent-color); font-size: 1rem; }
+        
+        input[type="text"], input[type="email"], input[type="tel"], input[type="number"], input[type="password"], select, textarea {
+            width: 100%; padding: 14px; background-color: #0f172a; border: 2px solid var(--border-color);
+            border-radius: 10px; color: white; font-size: 1.1rem; transition: border-color 0.3s, box-shadow 0.3s;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+        }
+
+        input:focus, select:focus, textarea:focus { 
+            border-color: var(--accent-color); 
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
+        input:disabled { background-color: #1e293b; color: #64748b; cursor: not-allowed; }
+
+        .checkbox-wrapper {
+            display: flex; align-items: flex-start; gap: 12px; margin: 20px 0; padding: 20px;
+            background: rgba(255,255,255,0.03); border-radius: 10px; border: 1px solid var(--border-color);
+        }
+        input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent-color); margin-top: 3px; cursor: pointer;}
+        .checkbox-label { color: var(--text-primary); font-size: 1.05rem; margin: 0; font-weight: 500; cursor: pointer; line-height: 1.5;}
+
+        .hidden { display: none !important; }
+        
+        .info-box, .warning-box, .note-box, .error-box {
+            padding: 18px; margin-bottom: 25px; border-radius: 10px; display: flex; flex-direction: column; gap: 8px; font-size: 1.05rem;
+        }
+        .note-box { background-color: rgba(56, 189, 248, 0.1); border-left: 4px solid var(--accent-color); }
+        .info-box { background-color: rgba(16, 185, 129, 0.1); border-left: 4px solid var(--success); }
+        .warning-box { background-color: rgba(245, 158, 11, 0.1); border-left: 4px solid var(--warning); }
+        .error-box { background-color: rgba(244, 63, 94, 0.1); border-left: 4px solid var(--error); color: var(--error); font-weight: 600;}
+
+        .price-container {
+            text-align: center; font-size: 1.3rem; margin: 25px 0; padding: 20px;
+            background: rgba(0,0,0,0.2); border-radius: 12px; border: 1px solid var(--border-color);
+        }
+        .original-price { text-decoration: line-through; color: var(--error); margin-left: 10px; font-size: 1.2rem; }
+        .current-price { font-size: 2rem; font-weight: 800; color: var(--success); }
+
+        /* 50% OFF badge shown with the price only while the promotional offer is active */
+        .promo-badge {
+            display: inline-block; background: var(--promo-bg); color: white;
+            font-size: 1rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase;
+            padding: 4px 14px; border-radius: 999px; margin-right: 10px; vertical-align: middle;
+            border: 2px solid #ffd700; box-shadow: 0 2px 10px rgba(236, 72, 153, 0.5);
+        }
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            z-index: 1000;
+            background: var(--button-primary);
+            color: #ffffff;
+            padding: 12px 20px;
+            border-radius: 0 0 8px 0;
+            font-weight: 700;
+            text-decoration: none;
+        }
+        .skip-link:focus { left: 0; }
+        .visually-hidden {
+            position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+            overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+        }
+
+        /* Device Analyzer install button on the offer banner */
+        .promo-install-btn {
+            display: inline-block; background: #ffd700; color: #1a1a2e;
+            font-weight: 800; font-size: 1.05rem; padding: 14px 26px;
+            border-radius: 999px; margin-top: 15px; text-decoration: none;
+            border: 2px solid #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.35);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .promo-install-btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.5); }
+        .promo-install-btn:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+        .promo-timer-wrap { margin-top: 15px; }
+
+        /* Promotional code section */
+        .promo-input-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: stretch; }
+        .promo-input-row input { flex: 1 1 220px; }
+        .promo-input-row .btn-small { margin-top: 0; }
+        .promo-status { font-weight: 600; font-size: 0.98rem; margin-top: 12px; min-height: 1.2em; }
+        .promo-breakdown { margin-top: 15px; background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 10px; padding: 5px 18px; }
+        .breakdown-row { display: flex; justify-content: space-between; gap: 20px; padding: 10px 0; border-bottom: 1px dashed var(--border-color); font-size: 1.05rem; }
+        .breakdown-row:last-child { border-bottom: none; }
+        .breakdown-label { color: var(--text-secondary); font-weight: 600; }
+        .breakdown-discount .breakdown-value { color: var(--success); font-weight: 700; }
+        .breakdown-total .breakdown-value { color: var(--success); font-weight: 800; font-size: 1.25rem; }
+        
+        .promo-banner {
+            background: var(--promo-bg); color: white; padding: 25px 20px; border-radius: 12px;
+            text-align: center; margin-bottom: 25px; border: 2px solid #ffd700;
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.4); animation: pulse-glow 2s infinite;
+        }
+        .promo-banner h3 { color: #ffd700; margin-bottom: 12px; text-transform: uppercase; font-weight: 900; letter-spacing: 1px; font-size: 1.6rem;}
+        .promo-banner p { color: #fff; font-weight: 500; font-size: 1.1rem; }
+        .promo-timer { 
+            font-size: 1.8rem; font-family: monospace; font-weight: 800; background: rgba(0,0,0,0.4); 
+            padding: 10px 20px; border-radius: 8px; display: inline-block; margin-top: 15px; letter-spacing: 2px;
+        }
+
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 10px rgba(236, 72, 153, 0.4); }
+            50% { box-shadow: 0 0 30px rgba(236, 72, 153, 0.8); }
+            100% { box-shadow: 0 0 10px rgba(236, 72, 153, 0.4); }
+        }
+
+        .guidelines-box {
+            background: rgba(0,0,0,0.2); border: 1px solid var(--border-color); border-radius: 10px;
+            padding: 25px; margin-bottom: 25px; max-height: 400px; overflow-y: auto;
+        }
+        .guidelines-box h4 { color: var(--accent-color); margin-top: 20px; margin-bottom: 8px; font-size: 1.15rem; }
+        .guidelines-box h4:first-child { margin-top: 0; }
+        .guidelines-box p, .guidelines-box li { font-size: 1rem; color: var(--text-secondary); margin-bottom: 6px;}
+
+        #countdown-container {
+            text-align: center; background: rgba(0,0,0,0.2); padding: 25px; border-radius: 12px;
+            border: 1px dashed var(--border-color); margin: 35px 0;
+        }
+        .timer-title { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 12px; font-weight: 500;}
+        .timer-display { font-size: 1.8rem; font-weight: 800; color: var(--accent-color); font-family: monospace; letter-spacing: 1px;}
+
+        /* Custom Modals */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.95); z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            backdrop-filter: blur(8px);
+        }
+        .modal-box {
+            background: var(--card-bg); padding: 40px; border-radius: 16px;
+            border: 1px solid var(--border-color); width: 90%; max-width: 450px; text-align: center;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.5);
+        }
+        .modal-box button {
+            width: 100%; padding: 14px; margin: 8px 0; border: none;
+            border-radius: 8px; font-weight: 700; cursor: pointer;
+            background: var(--border-color); color: white; transition: 0.2s; font-size: 1rem;
+        }
+        .modal-box button:hover { background: #475569; }
+        .modal-box .btn-danger { background: rgba(244, 63, 94, 0.2); color: var(--error); border: 1px solid var(--error); }
+        .modal-box .btn-danger:hover { background: var(--error); color: white; }
+        .modal-box .btn-success { background: rgba(16, 185, 129, 0.2); color: var(--success); border: 1px solid var(--success); }
+        .modal-box .btn-success:hover { background: var(--success); color: white; }
+        .modal-box .btn-promo { background: var(--promo-bg); color: white; border: none; }
+
+        /* Professional Preview Card (semantic definition list - screen reader friendly) */
+        .preview-card {
+            background: #0f172a; border: 1px solid var(--border-color);
+            border-radius: 12px; padding: 25px; margin-bottom: 25px;
+            text-align: left;
+        }
+        .preview-section-title {
+            color: var(--accent-color); font-size: 1rem; font-weight: 700;
+            text-transform: uppercase; letter-spacing: 1px;
+            margin: 0 0 6px; padding-bottom: 8px; border-bottom: 1px solid var(--border-color);
+        }
+        .preview-section-title:not(:first-child) { margin-top: 32px; }
+        .preview-list { margin: 0; }
+        .preview-row {
+            display: grid; grid-template-columns: 220px 1fr; gap: 4px 28px;
+            padding: 13px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        .preview-row:last-child { border-bottom: none; }
+        .preview-row:first-child { padding-top: 10px; }
+        .preview-label { color: var(--text-secondary); font-weight: 600; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .preview-value { color: var(--text-primary); font-size: 1.1rem; font-weight: 500; margin: 0; overflow-wrap: anywhere; }
+        .preview-actions { display: flex; flex-direction: column; gap: 15px; }
+
+        /* Location group (fieldset for screen reader grouping) */
+        fieldset.location-group, fieldset.promo-group {
+            border: 1px solid var(--border-color); border-radius: 10px; padding: 20px;
+            margin: 30px 0 25px; background: rgba(255,255,255,0.03);
+        }
+        fieldset.location-group legend, fieldset.promo-group legend { color: var(--accent-color); font-weight: 600; font-size: 1rem; padding: 0 10px; }
+        .location-fields { display: flex; flex-direction: column; gap: 15px; }
+
+        @media (max-width: 600px) {
+            .container { padding: 25px; }
+            h1 { font-size: 1.8rem; }
+            .current-price { font-size: 1.6rem; }
+            .promo-timer, .timer-display { font-size: 1.4rem; }
+            .preview-row { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
+            .preview-card { padding: 18px; }
+            fieldset.location-group, fieldset.promo-group { padding: 15px; }
+        }
+    </style>
+<link href="../assets/images/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="../assets/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="container" id="main-content" role="main">
+        
+        <!-- CLOSED MESSAGE -->
+        <div id="closed-message" class="step-container hidden" role="alert">
+            <div style="text-align: center; padding: 40px 0;">
+                <span style="font-size: 4.5rem; display: block; margin-bottom: 20px;">⏳</span>
+                <h2 style="color: var(--error); border: none; font-size: 2rem;">Registration is Closed</h2>
+                <p style="font-size: 1.2rem; color: var(--text-secondary);">We are sorry, but the registration window for this course has officially ended. Stay tuned for future batches!</p>
+            </div>
+        </div>
+
+        <!-- STEP 1: WELCOME SCREEN -->
+        <div id="step-welcome" class="step-container">
+            <header>
+                <!-- Secret trigger: 9 clicks -->
+                <h1 id="main-title">Pixel Power Hub</h1>
+                <h2 style="text-align: center; border: none; color: var(--text-primary);">JAWS Accessibility Training</h2>
+            </header>
+
+            <div id="promo-banner-container" class="promo-banner hidden">
+                <h3>🔥 48-Hour Promotional Offer Now Active! 🔥</h3>
+                <p>Get 50% off the enrollment fee. To grab this offer, install our Device Analyzer app from Google Play — if you don't have it yet — and get your promotional code from the app.</p>
+                <a class="promo-install-btn" href="https://play.google.com/store/apps/details?id=com.pixelpowerhub.device_analyzer" target="_blank" rel="noopener noreferrer">📱 Install Device Analyzer on Google Play</a>
+                <div class="promo-timer-wrap">
+                    <div class="timer-title" style="margin-bottom: 8px;">Offer Ends In:</div>
+                    <div class="promo-timer" id="promo-timer-display" role="timer">Loading...</div>
+                </div>
+                <span id="offer-live" class="visually-hidden" aria-live="polite"></span>
+            </div>
+
+            <article style="margin-top: 10px;">
+                <p><strong>Ready to strengthen your digital independence and get more from your computer?</strong> Our JAWS Accessibility Training is designed for learners at every stage—from essential screen-reader skills to advanced navigation, customization, troubleshooting, and handling complex content.</p>
+
+                <div class="price-container">
+                    <div style="color: var(--text-secondary); font-weight: 600; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px;">Enrollment Fee</div>
+                    <span id="promo-badge" class="promo-badge hidden">50% OFF with Code</span>
+                    <span id="display-price" class="current-price">₹999</span>
+                </div>
+
+                <h3 style="color: var(--accent-color); margin-top: 30px;">📚 Course Modules at a Glance:</h3>
+                <ul>
+                    <li>Module 1: Fundamentals & Efficient Screen Navigation</li>
+                    <li>Module 2: Advanced Reading & Cursor Techniques</li>
+                    <li>Module 3: Speech, Voice & Audio Customization</li>
+                    <li>Module 4: Personalization & Productivity Mastery</li>
+                    <li>Module 5: Tackling Complex & Inaccessible Content</li>
+                    <li>Module 6: Advanced Troubleshooting & Problem-Solving</li>
+                </ul>
+                
+                <div class="info-box" style="margin-top: 25px;">
+                    <strong>💡 Course Highlights:</strong><br>
+                    • 14 focused classes<br>
+                    • Level: Basic to Advanced<br>
+                    • Class Timings: 7:00 PM to 9:00 PM or 8:00 PM to 10:00 PM (choose your preference during registration)
+                </div>
+
+                <p style="text-align: center; font-weight: 600; color: var(--success); font-size: 1.1rem; margin-top: 30px;">
+                    🎯 Learn smarter. Navigate independently. Work more efficiently.
+                </p>
+                <p style="text-align: center; font-style: italic; margin-bottom: 30px;">
+                    "Don’t just use your screen reader—master it!"
+                </p>
+            </article>
+
+            <!-- Important Note Required on Welcome Page -->
+            <div class="warning-box">
+                <strong>Important Note:</strong> Please read all the guidelines carefully on the next page. Note that upon final submission of the registration form, you will be automatically redirected to WhatsApp to complete the process.
+            </div>
+
+            <div id="countdown-container">
+                <div class="timer-title">General Registration Closes In:</div>
+                <div id="main-timer-display" class="timer-display" role="timer">Loading...</div>
+                <div class="timer-title" style="margin-top: 12px;">Registration closes on Friday, 16 October 2026 at 11:59 PM.</div>
+            </div>
+
+            <button class="btn" onclick="goToStep('step-guidelines')">Let's Get Started 🚀</button>
+        </div>
+
+        <!-- STEP 2: GUIDELINES -->
+        <div id="step-guidelines" class="step-container hidden">
+            <h2>Course Guidelines & Policies</h2>
+            
+            <div class="guidelines-box" tabindex="0">
+                <h4>1. Ownership & Intellectual Property</h4>
+                <ul>
+                    <li>All materials, documents, resources, and content shared by Pixel Power Hub are the exclusive property of Pixel Power Hub.</li>
+                    <li>Course materials are strictly for personal learning and must not be copied, reproduced, distributed, or shared.</li>
+                    <li>Sharing materials will lead to immediate removal from the course.</li>
+                </ul>
+
+                <h4>2. Use of Course Materials</h4>
+                <ul>
+                    <li>Users must keep all shared resources private and must not upload or distribute them through any platform.</li>
+                </ul>
+
+                <h4>3. Account, Email & Access Requests</h4>
+                <ul>
+                    <li>Users must carefully enter their correct email address to ensure proper delivery of materials.</li>
+                    <li>Requests for materials must be made using the registered email address.</li>
+                    <li>Only one account per user is permitted. Multiple accounts may lead to disciplinary action.</li>
+                </ul>
+
+                <h4>4. Course Content & Schedule Changes</h4>
+                <ul>
+                    <li>Pixel Power Hub reserves the right to modify, update, replace, or remove any course material or platform.</li>
+                    <li>Any schedule or timing changes will be informed at least 24 hours in advance.</li>
+                </ul>
+
+                <h4>5. Payment & Refund Policy (Paid Courses)</h4>
+                <ul>
+                    <li>Course fees must be paid exactly as officially mentioned. Discounts are final as displayed.</li>
+                    <li><strong>Refunds are strictly processed ONLY if requested within 24 hours of payment.</strong></li>
+                    <li>After 24 hours from the time of payment, refunds will not be issued under any circumstances.</li>
+                </ul>
+
+                <h4>6. Free Course Policy</h4>
+                <ul>
+                    <li>Free courses cover all mentioned topics but may not include recorded sessions or downloadable materials.</li>
+                    <li>Support in free courses may be limited compared to paid courses.</li>
+                </ul>
+
+                <h4>7. Guideline Flexibility & Authority</h4>
+                <ul>
+                    <li>We reserve the right to modify or update these guidelines if circumstances change. Participants agree to this authority.</li>
+                </ul>
+
+                <h4>8. Applicability of Guidelines</h4>
+                <ul>
+                    <li>These guidelines apply to both free and paid courses. Payment rules apply strictly to paid courses.</li>
+                </ul>
+
+                <h4>9. Contact & Support</h4>
+                <ul>
+                    <li>For questions, contact the team via the form options or at www.pixelpowerhub.in.</li>
+                </ul>
+
+                <h4>10. Acceptance of Guidelines</h4>
+                <ul>
+                    <li>If you do not agree with these guidelines, you may choose not to proceed with registration.</li>
+                </ul>
+            </div>
+
+            <div class="checkbox-wrapper">
+                <input type="checkbox" id="agreeCheckbox" onchange="handleGuidelineAgreement()">
+                <label for="agreeCheckbox" class="checkbox-label">I agree to the Course Guidelines and 24-hour Refund Policy.</label>
+            </div>
+
+            <div id="guideline-timer-box" class="info-box hidden" style="text-align: center; font-weight: bold;">
+                Redirecting to Registration Form in <span id="guideline-timer">3</span> seconds...
+            </div>
+        </div>
+
+        <!-- STEP 3: REGISTRATION FORM -->
+        <form id="step-form" class="step-container hidden">
+            <h2>Registration Details</h2>
+            
+            <div id="form-error-display" class="error-box hidden" tabindex="-1"></div>
+
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <!-- PC Requirement (Early Disqualification Check) -->
+            <div class="form-group" style="padding-top: 15px; border-top: 1px solid var(--border-color);">
+                <label for="laptopReq">Do you own a Windows PC/Laptop?</label>
+                <select id="laptopReq" onchange="handlePCRequirement()" required>
+                    <option value="" disabled selected></option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </div>
+            
+            <!-- Choosing 'No' now opens the warning dialog (#pc-modal) instead of inline boxes -->
+
+            <div class="form-group">
+                <label for="age">Age</label>
+                <input type="number" id="age" min="10" max="100" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" autocomplete="sex" required>
+                    <option value="" disabled selected></option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <!-- Location Details (manual typing only) -->
+            <fieldset class="location-group">
+                <legend>Location Details</legend>
+
+                <div class="location-fields">
+                    <div>
+                        <label for="country" style="font-size: 0.9rem; color: var(--text-secondary);">Country</label>
+                        <input type="text" id="country" autocomplete="country-name" required>
+                    </div>
+                    <div>
+                        <label for="state" style="font-size: 0.9rem; color: var(--text-secondary);">State</label>
+                        <input type="text" id="state" autocomplete="address-level1" required>
+                    </div>
+                    <div>
+                        <label for="city" style="font-size: 0.9rem; color: var(--text-secondary);">City</label>
+                        <input type="text" id="city" autocomplete="address-level2" required>
+                    </div>
+                </div>
+            </fieldset>
+
+            <!-- Tech Specs -->
+            <div class="form-group">
+                <label for="windowsVer">Windows Version</label>
+                <select id="windowsVer" required>
+                    <option value="" disabled selected></option>
+                    <option value="Windows 11">Windows 11</option>
+                    <option value="Windows 10">Windows 10</option>
+                    <option value="Windows 8 / 8.1">Windows 8 / 8.1</option>
+                    <option value="Windows 7">Windows 7</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="jawsVer">JAWS Version</label>
+                <select id="jawsVer" required>
+                    <option value="" disabled selected></option>
+                    <option value="JAWS 2026">JAWS 2026</option>
+                    <option value="JAWS 2025">JAWS 2025</option>
+                    <option value="JAWS 2024">JAWS 2024</option>
+                    <option value="JAWS 2023">JAWS 2023</option>
+                    <option value="JAWS 2022 or older">JAWS 2022 or older</option>
+                    <option value="Using Demo Mode">Using Demo Mode</option>
+                </select>
+            </div>
+
+            <!-- Preferred Class Timing -->
+            <div class="form-group">
+                <label for="classTiming">Preferred Class Timing</label>
+                <select id="classTiming" onchange="handleTimingChange()" required>
+                    <option value="" disabled selected></option>
+                    <option value="7:00 PM to 9:00 PM">7:00 PM to 9:00 PM</option>
+                    <option value="8:00 PM to 10:00 PM">8:00 PM to 10:00 PM</option>
+                    <option value="I don't have any personal time preferences so the user can adjust between these time slots.">I don't have any personal time preferences so the user can adjust between these time slots.</option>
+                </select>
+                <div id="timing-note" class="note-box hidden" role="status" aria-live="polite" style="margin-top: 15px; margin-bottom: 0;">
+                    Note: Classes will be held at your selected timing for the majority of sessions. Occasional adjustments may be made when necessary.
+                </div>
+            </div>
+
+            <!-- Promotional Code (last item; automatically hidden while no offer is active) -->
+            <fieldset class="promo-group hidden" id="promo-section">
+                <legend>Promotional Code</legend>
+                <p style="margin-bottom: 15px;">Have a promotional code from our Device Analyzer app? Apply it here to get 50% off the enrollment fee.</p>
+
+                <label for="promo-code" style="font-size: 0.9rem; color: var(--text-secondary);">Promo Code</label>
+                <div class="promo-input-row">
+                    <input type="text" id="promo-code" autocomplete="off" placeholder="Enter promo code">
+                    <button type="button" class="btn btn-small" id="promo-apply-btn" onclick="applyPromoCode()">Apply Code & Check Availability</button>
+                </div>
+
+                <div id="promo-status" class="promo-status" role="status" aria-live="polite"></div>
+
+                <div id="promo-price-breakdown" class="promo-breakdown hidden">
+                    <div class="breakdown-row"><span class="breakdown-label">Original Price</span><span class="breakdown-value">₹999</span></div>
+                    <div class="breakdown-row breakdown-discount"><span class="breakdown-label">Discount</span><span class="breakdown-value">-₹500 (50% Off)</span></div>
+                    <div class="breakdown-row breakdown-total"><span class="breakdown-label">Total Payable</span><span class="breakdown-value">₹499</span></div>
+                </div>
+            </fieldset>
+
+            <button type="button" class="btn" onclick="generatePreview()" style="margin-top: 10px;">Review Details 📝</button>
+        </form>
+
+        <!-- STEP 4: PREVIEW & FINAL SUBMISSION -->
+        <div id="step-preview" class="step-container hidden">
+            <h2>Preview Your Details</h2>
+            <div class="warning-box">
+                <strong>Important:</strong> Please review your details below. Clicking Confirm will securely redirect you to WhatsApp to complete your registration.
+            </div>
+
+            <div class="preview-card">
+                <h3 class="preview-section-title">Personal Details</h3>
+                <dl class="preview-list" id="preview-personal"></dl>
+
+                <h3 class="preview-section-title">Location</h3>
+                <dl class="preview-list" id="preview-location"></dl>
+
+                <h3 class="preview-section-title">System Details</h3>
+                <dl class="preview-list" id="preview-system"></dl>
+            </div>
+
+            <div class="preview-actions">
+                <button class="btn btn-success" onclick="submitFinal()">Confirm & Proceed to WhatsApp ✅</button>
+                <button class="btn btn-outline" onclick="goToStep('step-form')">Cancel / Edit Details ✏️</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PC REQUIREMENT WARNING DIALOG (15s silent + 5s visible countdown, cancellable) -->
+    <div id="pc-modal" class="modal-overlay hidden" role="alertdialog" aria-modal="true" aria-labelledby="pc-modal-title" aria-describedby="pc-modal-text">
+        <div class="modal-box">
+            <h3 id="pc-modal-title" tabindex="-1" style="color: var(--error);">⚠️ Warning: Windows PC/Laptop Required</h3>
+            <p id="pc-modal-text" style="margin-bottom: 20px;">
+                You chose <strong>'No'</strong> — you do not own a Windows PC/Laptop. A Windows PC/Laptop is strictly required for this JAWS course, so you will be redirected back to the home page shortly.
+                If this was selected by mistake, use the cancel button below to go back and change your answer.
+            </p>
+            <div id="pc-modal-countdown" class="warning-box hidden" role="status" aria-live="polite" style="text-align: center; font-weight: bold; margin-bottom: 20px;">
+                Redirecting back to home page in <span id="pc-redirect-count">5</span>...
+            </div>
+            <button class="btn-success" onclick="cancelPCRedirect()">✋ Cancel Redirect — Change My Answer</button>
+        </div>
+    </div>
+
+    <!-- CUSTOM MODALS FOR ALERTS & PASSWORD -->
+    <div id="message-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="message-modal-title">
+        <div class="modal-box">
+            <h3 id="message-modal-title" tabindex="-1" style="color: var(--error);">Notice</h3>
+            <p id="message-modal-text" style="margin-bottom: 25px;">Message goes here.</p>
+            <button onclick="document.getElementById('message-modal').classList.add('hidden');">Close</button>
+        </div>
+    </div>
+
+    <div id="password-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="password-modal-title">
+        <div class="modal-box">
+            <h3 id="password-modal-title" tabindex="-1" style="color: var(--accent-color);">Access Required</h3>
+            <p style="margin-bottom: 15px; font-size: 0.9rem; color: var(--text-secondary);">Enter secure passcode.</p>
+            <input type="password" id="admin-passcode" style="text-align: center; margin-bottom: 20px;">
+            <button class="btn-success" onclick="verifyAdminPasscode()">Verify</button>
+            <button style="background: transparent; border: 1px solid var(--border-color); color: var(--text-secondary);" onclick="document.getElementById('password-modal').classList.add('hidden');">Cancel</button>
+        </div>
+    </div>
+
+    <div id="admin-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="admin-modal-title">
+        <div class="modal-box">
+            <h3 id="admin-modal-title" tabindex="-1" style="color:var(--text-primary); margin-bottom: 5px;">Admin Control Panel</h3>
+            <button class="btn-promo" onclick="adminAction('generate_offer')">▶️ Activate 48-Hour Offer (Generate File)</button>
+            <button class="btn-promo" onclick="adminAction('download_normal')">⏹️ Download Normal Version (No Offer)</button>
+            <button onclick="adminAction('test_code')">🧪 Generate Test Promo Code (Valid)</button>
+            <button onclick="adminAction('test_code_expired')">🧪 Generate Expired Test Code</button>
+            <hr style="border-color: var(--border-color); margin: 20px 0;">
+            <button class="btn-success" onclick="adminAction('extend_time')">⏳ Extend Main Deadline (+24h)</button>
+            <button class="btn-danger" onclick="adminAction('stop_registration')">🚫 Close Registration Now</button>
+            <button style="background: var(--border-color);" onclick="adminAction('reset_registration')">♻️ Reset to Default Settings</button>
+            
+            <button style="margin-top: 25px; background: transparent; border: 1px solid var(--text-secondary); color: var(--text-secondary);" onclick="document.getElementById('admin-modal').classList.add('hidden');">Close Panel</button>
+        </div>
+    </div>
+
+    <script>
+        // --- CONSTANTS & STATE ---
+        const ORIGINAL_PRICE = 999;
+        const PROMO_PRICE = 499;
+        const DEFAULT_DEADLINE = new Date('October 16, 2026 23:59:00').getTime();
+
+        // --- 48-HOUR PROMOTIONAL OFFER WINDOW (baked into the file, active for ALL visitors) ---
+        // null = normal version (no offer). The admin "Activate 48-Hour Offer" action generates
+        // a new copy of this file with these two values filled in. Upload that file to the website
+        // and the offer is live for every visitor until it expires automatically after 48 hours.
+        const BAKED_OFFER_START = null;
+        const BAKED_OFFER_END = null;
+        const OFFER_DURATION_MS = 48 * 60 * 60 * 1000;
+        let promoApplied = false; // becomes true after a valid promo code is applied
+
+        function isOfferActive() {
+            if (!BAKED_OFFER_START || !BAKED_OFFER_END) return false;
+            const startMs = new Date(BAKED_OFFER_START).getTime();
+            const endMs = new Date(BAKED_OFFER_END).getTime();
+            if (isNaN(startMs) || isNaN(endMs)) return false;
+            const nowMs = Date.now();
+            return nowMs >= startMs && nowMs <= endMs;
+        }
+        
+        function showCustomMessage(title, text, isError = true) {
+            document.getElementById('message-modal-title').textContent = title;
+            document.getElementById('message-modal-title').style.color = isError ? 'var(--error)' : 'var(--accent-color)';
+            document.getElementById('message-modal-text').textContent = text;
+            document.getElementById('message-modal').classList.remove('hidden');
+            // Move focus to the dialog title so screen readers announce it
+            document.getElementById('message-modal-title').focus();
+        }
+
+        // --- ADMIN SECRET TRIGGER (9 Clicks) ---
+        let clickCount = 0;
+        let clickTimer;
+        
+        document.getElementById('main-title').addEventListener('click', () => {
+            clickCount++;
+            clearTimeout(clickTimer);
+            
+            if (clickCount === 9) {
+                clickCount = 0; // Reset
+                document.getElementById('admin-passcode').value = "";
+                document.getElementById('password-modal').classList.remove('hidden');
+                document.getElementById('admin-passcode').focus();
+            } else {
+                // Increased to 600ms to comfortably allow 9 clicks for screen reader / keyboard users
+                clickTimer = setTimeout(() => { clickCount = 0; }, 600); 
+            }
+        });
+
+        // Passcode obfuscation: '4961' in Base64 is NDk2MQ==
+        function verifyAdminPasscode() {
+            const input = document.getElementById('admin-passcode').value;
+            if (btoa(input) === "NDk2MQ==") {
+                document.getElementById('password-modal').classList.add('hidden');
+                document.getElementById('admin-modal').classList.remove('hidden');
+                document.getElementById('admin-modal-title').focus();
+            } else {
+                document.getElementById('password-modal').classList.add('hidden');
+                showCustomMessage("Authentication Failed", "Incorrect passcode.");
+            }
+        }
+
+        // --- ADMIN ACTIONS LOGIC ---
+        function adminAction(action) {
+            const now = Date.now();
+            const oneDay = 24 * 60 * 60 * 1000;
+
+            switch(action) {
+                case 'generate_offer': {
+                    const start = new Date();
+                    const end = new Date(start.getTime() + OFFER_DURATION_MS);
+                    if (bakeOfferFile(start.toISOString(), end.toISOString())) {
+                        showCustomMessage("Offer File Generated", "The 48-hour offer file has been downloaded. Upload it to your website (replacing the old file) and the offer becomes active for every visitor. It expires automatically after 48 hours.", false);
+                    }
+                    break;
+                }
+                case 'download_normal':
+                    if (bakeOfferFile(null, null)) {
+                        showCustomMessage("Normal Version Generated", "This copy has no promotional offer. Upload it to your website to turn the offer off for everyone.", false);
+                    }
+                    break;
+                case 'test_code':
+                    generatePromoCode(Date.now())
+                        .then(code => showCustomMessage("Test Promo Code (valid for 15 minutes)", code, false));
+                    break;
+                case 'test_code_expired':
+                    generatePromoCode(Date.now() - 20 * 60 * 1000)
+                        .then(code => showCustomMessage("Expired Test Promo Code (for testing the error message)", code, false));
+                    break;
+                case 'extend_time':
+                    let currentDeadline = parseInt(localStorage.getItem('jawsRegDeadline')) || DEFAULT_DEADLINE;
+                    if(currentDeadline < now) currentDeadline = now; 
+                    localStorage.setItem('jawsRegDeadline', currentDeadline + oneDay);
+                    localStorage.removeItem('isJawsRegStopped');
+                    showCustomMessage("Success", "Deadline extended by 24 hours.", false);
+                    break;
+                case 'stop_registration':
+                    localStorage.setItem('isJawsRegStopped', 'true');
+                    showCustomMessage("Notice", "Registration force-stopped.");
+                    break;
+                case 'reset_registration':
+                    localStorage.removeItem('isJawsRegStopped');
+                    localStorage.setItem('jawsRegDeadline', DEFAULT_DEADLINE);
+                    localStorage.removeItem('jawsPromoEndTime');
+                    showCustomMessage("Success", "System reset to default state.", false);
+                    break;
+            }
+            updateTimersAndUI();
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        // --- CORE UI & TIMER LOOP ---
+        function updateTimersAndUI() {
+            const now = Date.now();
+            
+            // 1. Manage General Registration Status
+            const isStopped = localStorage.getItem('isJawsRegStopped') === 'true';
+            const currentDeadline = parseInt(localStorage.getItem('jawsRegDeadline')) || DEFAULT_DEADLINE;
+            const regTimeDiff = currentDeadline - now;
+
+            if (isStopped || regTimeDiff <= 0) {
+                closeRegistrationUI();
+                return;
+            } else {
+                updateCountdownString('main-timer-display', regTimeDiff);
+            }
+
+            // 2. Manage the 48-hour promotional offer (baked into the file - active for ALL visitors)
+            const offerBanner = document.getElementById('promo-banner-container');
+            const promoSection = document.getElementById('promo-section');
+            const offerBadge = document.getElementById('promo-badge');
+
+            if (isOfferActive()) {
+                if (offerBanner.classList.contains('hidden')) {
+                    offerBanner.classList.remove('hidden');
+                    offerBadge.classList.remove('hidden');
+                    // Announced once by screen readers, when the banner appears
+                    document.getElementById('offer-live').textContent = "48 hours promotional offer is now active: 50 percent off the enrollment fee. Install the Device Analyzer app from Google Play to get your promotional code.";
+                }
+                if (promoSection.classList.contains('hidden')) {
+                    promoSection.classList.remove('hidden');
+                }
+                updateCountdownString('promo-timer-display', new Date(BAKED_OFFER_END).getTime() - now);
+            } else {
+                if (!offerBanner.classList.contains('hidden')) {
+                    offerBanner.classList.add('hidden');
+                    offerBadge.classList.add('hidden');
+                }
+                if (!promoSection.classList.contains('hidden')) {
+                    promoSection.classList.add('hidden');
+                }
+                if (promoApplied) resetPromoState();
+            }
+        }
+
+        function updateCountdownString(elementId, timeDiff) {
+            const days = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeDiff % (1000 * 60)) / 1000);
+
+            let timeString = "";
+            if(days > 0) timeString += `${days}d `;
+            timeString += `${String(hours).padStart(2, '0')}h ${String(minutes).padStart(2, '0')}m ${String(seconds).padStart(2, '0')}s`;
+            
+            const el = document.getElementById(elementId);
+            if(el) el.textContent = timeString;
+        }
+
+        function closeRegistrationUI() {
+            // Safe robust hiding of all steps
+            document.querySelectorAll('.step-container').forEach(el => el.classList.add('hidden'));
+            document.getElementById('closed-message').classList.remove('hidden');
+        }
+
+        setInterval(updateTimersAndUI, 1000);
+        updateTimersAndUI();
+
+        // One-time cleanup: the old browser-local promo system is replaced by the baked 48-hour offer
+        if (localStorage.getItem('jawsPromoEndTime')) localStorage.removeItem('jawsPromoEndTime');
+
+        // --- NAVIGATION LOGIC ---
+        function goToStep(stepId) {
+            // By targeting the common class .step-container, we ensure BOTH divs and the <form> hide securely.
+            document.querySelectorAll('.step-container').forEach(el => el.classList.add('hidden'));
+            document.getElementById(stepId).classList.remove('hidden');
+            
+            const heading = document.getElementById(stepId).querySelector('h2, h3');
+            if(heading) {
+                heading.setAttribute('tabindex', '-1');
+                heading.focus();
+            }
+        }
+
+        // --- 3-SECOND GUIDELINE REDIRECT ---
+        let guidelineRedirectTimer;
+        function handleGuidelineAgreement() {
+            const checkbox = document.getElementById('agreeCheckbox');
+            const timerBox = document.getElementById('guideline-timer-box');
+            const timerDisplay = document.getElementById('guideline-timer');
+            
+            clearInterval(guidelineRedirectTimer);
+
+            if(checkbox.checked) {
+                timerBox.classList.remove('hidden');
+                let count = 3;
+                timerDisplay.textContent = count;
+                
+                guidelineRedirectTimer = setInterval(() => {
+                    count--;
+                    timerDisplay.textContent = count;
+                    if(count <= 0) {
+                        clearInterval(guidelineRedirectTimer);
+                        goToStep('step-form');
+                    }
+                }, 1000);
+            } else {
+                timerBox.classList.add('hidden');
+            }
+        }
+
+        // --- PC REQUIREMENT LOGIC (15s Silent + 5s Visible Redirect, cancellable dialog) ---
+        let pcSilentTimeout, pcRedirectInterval;
+        function handlePCRequirement() {
+            clearTimeout(pcSilentTimeout);
+            clearInterval(pcRedirectInterval);
+            
+            const val = document.getElementById('laptopReq').value;
+            const modal = document.getElementById('pc-modal');
+            const countdownBox = document.getElementById('pc-modal-countdown');
+            const countDisplay = document.getElementById('pc-redirect-count');
+
+            if (val === 'No') {
+                // Proper visual warning + ARIA announcement (alertdialog, focus moves to its title)
+                countdownBox.classList.add('hidden');
+                countDisplay.textContent = 5;
+                modal.classList.remove('hidden');
+                document.getElementById('pc-modal-title').focus();
+
+                // 15 seconds silent countdown (warning and cancel button visible, redirect not yet counting)
+                pcSilentTimeout = setTimeout(() => {
+                    // 5 seconds visible countdown
+                    countdownBox.classList.remove('hidden');
+                    let count = 5;
+                    countDisplay.textContent = count;
+
+                    pcRedirectInterval = setInterval(() => {
+                        count--;
+                        countDisplay.textContent = count;
+                        if(count <= 0) {
+                            clearInterval(pcRedirectInterval);
+                            modal.classList.add('hidden');
+                            
+                            // Safe redirect
+                            goToStep('step-welcome');
+                            
+                            // Reset the dropdown value after a short delay so JAWS doesn't read the reset while form is visible
+                            setTimeout(() => { document.getElementById('laptopReq').value = ""; }, 200);
+                        }
+                    }, 1000);
+                }, 15000);
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
+
+        // Lets the user cancel an accidental 'No' and re-select their answer
+        function cancelPCRedirect() {
+            clearTimeout(pcSilentTimeout);
+            clearInterval(pcRedirectInterval);
+            document.getElementById('pc-modal').classList.add('hidden');
+            const select = document.getElementById('laptopReq');
+            select.value = ""; // back to the placeholder so they can re-select
+            select.focus();
+        }
+
+        // --- CLASS TIMING NOTE ---
+        function handleTimingChange() {
+            const note = document.getElementById('timing-note');
+            if (document.getElementById('classTiming').value) {
+                note.classList.remove('hidden');
+            } else {
+                note.classList.add('hidden');
+            }
+        }
+
+        // --- PROMOTIONAL CODE MODULE (AES-256-GCM via the Web Crypto API) ---
+        // A promo code (exactly as produced by the Device Analyzer app's PromoCodeGenerator.kt)
+        // looks like:  PPH50-XXXXX.XXXXX.XXXXX...
+        // After the "PPH50-" prefix, the dots are stripped and the rest is URL-safe Base64
+        // (without padding) of ( 12-byte IV || AES-256-GCM ciphertext ) of the plain-text
+        // payload "50OFF|<timestamp in ms>". A code is valid for 15 minutes after generation.
+        const PROMO_CODE_PREFIX = 'PPH50';
+        const PROMO_PAYLOAD_PREFIX = '50OFF|';
+        // PROMO_SECRET_KEY_HEX: the 64-hex-character AES-256 key, extracted from the
+        // PROMO_AES_KEY byte array in PromoCodeGenerator.kt. If the app's key ever changes,
+        // replace ONLY this one line with the new key.
+        const PROMO_SECRET_KEY_HEX = '4e712a9c550ed38b17f642a8932dcb60e17f364a0b95de2873c419660ad7583e';
+        const PROMO_CODE_VALIDITY_MS = 15 * 60 * 1000;
+
+        async function promoKeyMaterial() {
+            const raw = new Uint8Array(PROMO_SECRET_KEY_HEX.match(/.{2}/g).map(h => parseInt(h, 16)));
+            return crypto.subtle.importKey('raw', raw, { name: 'AES-GCM' }, false, ['encrypt', 'decrypt']);
+        }
+
+        // Creates codes in exactly the same format as the Device Analyzer app
+        async function generatePromoCode(timestampMs) {
+            const key = await promoKeyMaterial();
+            const iv = crypto.getRandomValues(new Uint8Array(12));
+            const plain = new TextEncoder().encode(PROMO_PAYLOAD_PREFIX + timestampMs);
+            const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plain));
+            const bytes = new Uint8Array(iv.length + ct.length);
+            bytes.set(iv, 0);
+            bytes.set(ct, iv.length);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            const b64 = btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            return PROMO_CODE_PREFIX + '-' + b64.match(/.{1,5}/g).join('.');
+        }
+
+        // Returns the embedded generation timestamp for a genuine code, otherwise throws.
+        // Mirrors decryptPromoCode() in PromoCodeGenerator.kt: strip "PPH50-", remove the "."
+        // separators, URL-safe Base64 decode, first 12 bytes are the IV, rest is the ciphertext,
+        // and the decrypted payload must read "50OFF|<timestamp>".
+        async function decryptPromoCode(code) {
+            let clean = code.trim().replace(/\s+/g, '');
+            if (!clean.toUpperCase().startsWith(PROMO_CODE_PREFIX + '-')) throw new Error('FORMAT');
+            clean = clean.slice(PROMO_CODE_PREFIX.length + 1).replace(/\./g, '');
+            if (!/^[A-Za-z0-9_-]+$/.test(clean) || clean.length < 16) throw new Error('FORMAT');
+            let bytes;
+            try {
+                let b64 = clean.replace(/-/g, '+').replace(/_/g, '/');
+                b64 += '='.repeat((4 - (b64.length % 4)) % 4); // atob needs correct padding
+                const bin = atob(b64);
+                bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+            } catch (err) { throw new Error('FORMAT'); }
+            if (bytes.length <= 12) throw new Error('FORMAT');
+            const iv = bytes.slice(0, 12);
+            const ct = bytes.slice(12);
+            let plain;
+            try {
+                plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, await promoKeyMaterial(), ct);
+            } catch (err) { throw new Error('INVALID'); }
+            let payload;
+            try { payload = new TextDecoder().decode(plain); }
+            catch (err) { throw new Error('INVALID'); }
+            if (!payload.startsWith(PROMO_PAYLOAD_PREFIX)) throw new Error('INVALID');
+            const ts = Number(payload.slice(PROMO_PAYLOAD_PREFIX.length));
+            if (!Number.isFinite(ts)) throw new Error('INVALID');
+            return ts;
+        }
+
+        function setPromoStatus(msg, color) {
+            const status = document.getElementById('promo-status');
+            status.textContent = msg;
+            status.style.color = color;
+        }
+
+        function resetPromoState() {
+            promoApplied = false;
+            document.getElementById('promo-price-breakdown').classList.add('hidden');
+        }
+
+        async function applyPromoCode() {
+            const input = document.getElementById('promo-code');
+            const btn = document.getElementById('promo-apply-btn');
+            const code = input.value.trim();
+
+            resetPromoState();
+
+            if (!code) {
+                setPromoStatus("Please enter a promo code.", "var(--warning)");
+                return;
+            }
+
+            btn.disabled = true;
+            setPromoStatus("\u23F3 Verifying promo code...", "var(--warning)");
+            try {
+                const generatedAt = await decryptPromoCode(code);
+                const age = Date.now() - generatedAt;
+                if (age > PROMO_CODE_VALIDITY_MS) {
+                    setPromoStatus("\u274C This promo code expired after 15 minutes.", "var(--error)");
+                } else if (age < 0) {
+                    // timestamp lies in the future - same rule as the app: reject
+                    setPromoStatus("\u274C Invalid promo code.", "var(--error)");
+                } else {
+                    promoApplied = true;
+                    document.getElementById('promo-price-breakdown').classList.remove('hidden');
+                    setPromoStatus("\u2705 Promotion Applied: 50% Off", "var(--success)");
+                }
+            } catch (err) {
+                setPromoStatus("\u274C Invalid promo code.", "var(--error)");
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        // --- OFFER FILE GENERATION (the offer window is baked into a new copy of this file) ---
+        let PAGE_SOURCE = null; // pristine copy of this file, captured when the page loads
+        fetch(window.location.href)
+            .then(response => { if (response.ok) return response.text(); throw new Error('no source'); })
+            .then(text => { PAGE_SOURCE = text; })
+            .catch(() => { PAGE_SOURCE = null; });
+
+        function bakeOfferFile(startISO, endISO) {
+            if (PAGE_SOURCE === null) {
+                showCustomMessage("Cannot Generate File", "The browser blocked reading this page's source. Please open the page from your website address (https://...) and try again.", true);
+                return false;
+            }
+            let out = PAGE_SOURCE;
+            out = out.replace(/const BAKED_OFFER_START = [^;]+;/, 'const BAKED_OFFER_START = ' + JSON.stringify(startISO) + ';');
+            out = out.replace(/const BAKED_OFFER_END = [^;]+;/, 'const BAKED_OFFER_END = ' + JSON.stringify(endISO) + ';');
+            // Always carry the CURRENT registration deadline into the generated file,
+            // so it can never end up with an old closing date.
+            out = out.replace(/const DEFAULT_DEADLINE = [^;]+;/, 'const DEFAULT_DEADLINE = ' + DEFAULT_DEADLINE + ';');
+            const blob = new Blob([out], { type: 'text/html' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = decodeURIComponent(window.location.pathname.split('/').pop()) || 'JAWS_Course_Registration.html';
+            document.body.appendChild(link);
+            link.click();
+            setTimeout(() => { URL.revokeObjectURL(link.href); link.remove(); }, 1000);
+            return true;
+        }
+
+        // --- PREVIEW & FINAL SUBMISSION ---
+        function addPreviewRow(listEl, labelText, valueText) {
+            const row = document.createElement('div');
+            row.className = 'preview-row';
+
+            const dt = document.createElement('dt');
+            dt.className = 'preview-label';
+            dt.textContent = labelText;
+
+            const dd = document.createElement('dd');
+            dd.className = 'preview-value';
+            dd.textContent = valueText;
+
+            row.appendChild(dt);
+            row.appendChild(dd);
+            listEl.appendChild(row);
+        }
+
+        function generatePreview() {
+            const form = document.getElementById('step-form');
+            const inputs = form.querySelectorAll('input[required], select[required]');
+            const errorDisplay = document.getElementById('form-error-display');
+            
+            // Validation - collect every missing field so screen reader users hear the full list at once
+            const missing = [];
+            for (let input of inputs) {
+                if (!input.value.trim()) {
+                    input.style.borderColor = 'var(--error)';
+                    const lbl = form.querySelector('label[for="' + input.id + '"]');
+                    const name = lbl ? lbl.textContent.trim() : (input.getAttribute('aria-label') || input.id);
+                    missing.push(name);
+                } else {
+                    input.style.borderColor = 'var(--border-color)';
+                }
+            }
+
+            if (missing.length > 0) {
+                errorDisplay.textContent = "Please complete all required fields before reviewing. Missing: " + missing.join(", ") + ".";
+                errorDisplay.classList.remove('hidden');
+                errorDisplay.focus();
+                return;
+            }
+            errorDisplay.classList.add('hidden');
+
+            // Populate Professional Preview (semantic definition list, built via DOM so values can never break the layout)
+            const personal = document.getElementById('preview-personal');
+            const location = document.getElementById('preview-location');
+            const system = document.getElementById('preview-system');
+            personal.innerHTML = '';
+            location.innerHTML = '';
+            system.innerHTML = '';
+
+            addPreviewRow(personal, "Full Name", document.getElementById('fullName').value.trim());
+            addPreviewRow(personal, "Phone (WhatsApp)", document.getElementById('phone').value.trim());
+            addPreviewRow(personal, "Email Address", document.getElementById('email').value.trim());
+            addPreviewRow(personal, "Age", document.getElementById('age').value.trim());
+            addPreviewRow(personal, "Gender", document.getElementById('gender').value);
+
+            addPreviewRow(location, "Country", document.getElementById('country').value.trim());
+            addPreviewRow(location, "State", document.getElementById('state').value.trim());
+            addPreviewRow(location, "City", document.getElementById('city').value.trim());
+
+            addPreviewRow(system, "Windows PC/Laptop Owner", document.getElementById('laptopReq').value);
+            addPreviewRow(system, "Windows Version", document.getElementById('windowsVer').value);
+            addPreviewRow(system, "JAWS Version", document.getElementById('jawsVer').value);
+            addPreviewRow(system, "Preferred Class Timing", document.getElementById('classTiming').value);
+            addPreviewRow(system, "Promotional Code", promoApplied ? "Applied — 50% Off" : "Not applied");
+
+            goToStep('step-preview');
+        }
+
+        function submitFinal() {
+            const finalPrice = promoApplied ? PROMO_PRICE : ORIGINAL_PRICE;
+
+            // URL-encode every value so characters like & # or % cannot corrupt the WhatsApp link
+            const enc = (v) => encodeURIComponent(v);
+            const name = enc(document.getElementById('fullName').value);
+            const email = enc(document.getElementById('email').value);
+            const laptop = enc(document.getElementById('laptopReq').value);
+            const age = enc(document.getElementById('age').value);
+            const gender = enc(document.getElementById('gender').value);
+            const phone = enc(document.getElementById('phone').value);
+            const location = enc(`${document.getElementById('city').value.trim()}, ${document.getElementById('state').value.trim()}, ${document.getElementById('country').value.trim()}`);
+            const windowsVer = enc(document.getElementById('windowsVer').value);
+            const jawsVer = enc(document.getElementById('jawsVer').value);
+            const classTiming = enc(document.getElementById('classTiming').value);
+
+            let message = `🚀 *JAWS Training Registration* %0A%0A`;
+            message += `*Name:* ${name}%0A`;
+            message += `*Email:* ${email}%0A`;
+            message += `*Age:* ${age}%0A`;
+            message += `*Gender:* ${gender}%0A`;
+            message += `*Phone:* ${phone}%0A%0A`;
+            message += `*PC/Laptop Owner:* ${laptop}%0A`;
+            message += `*Windows OS:* ${windowsVer}%0A`;
+            message += `*JAWS Version:* ${jawsVer}%0A`;
+            message += `*Class Timing:* ${classTiming}%0A`;
+            message += `*Location:* ${location}%0A%0A`;
+            message += `*Course Fee Applied:* ₹${finalPrice}%0A`;
+            if (promoApplied) message += `*Promo Code Applied:* Yes (50% Off)%0A`;
+            message += `*Agreed to Guidelines:* YES (incl. 24h refund policy)%0A`;
+            message += `-----------------------------%0A`;
+            message += `_Registered via Official Web Form_`;
+
+            const phoneNumber = "917888350442"; 
+            const url = `https://wa.me/${phoneNumber}?text=${message}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+    </script>
+</body>
+</html>
