@@ -298,6 +298,20 @@
     </style>
 <link href="../assets/images/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="../assets/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+<script>
+/* Year switch. The footer year and the privacy policy's effective date change
+   by themselves on 1 January 2027, using the visitor's own clock. The class is
+   set here, in the head, before anything is drawn, so the page never shows the
+   wrong year and then flickers to the right one. With JavaScript off, the
+   markup still says 2026, which is correct until that date. */
+(function () {
+  try {
+    if (new Date() >= new Date(2027, 0, 1, 0, 0, 0)) {
+      document.documentElement.classList.add('is-2027');
+    }
+  } catch (e) { /* very old browser: the 2026 fallback stays */ }
+})();
+</script>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>

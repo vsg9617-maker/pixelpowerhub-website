@@ -243,6 +243,46 @@ a:visited {
 :root[data-theme="light"] a:visited { color: #7c3aed; }
 :root[data-theme="light"] .site-nav a:visited { color: #7c3aed; }
 
+/* ---------- YEAR SWITCH (see the inline script in each page head) ---------- */
+/* The markup ships with the 2026 value. When the visitor's clock has reached
+   1 January 2027 the head script adds .is-2027 to <html> and these rules swap
+   the year with no flicker and no layout shift. */
+.year-2027,
+.date-2027 {
+  display: none;
+}
+
+html.is-2027 .year-2026,
+html.is-2027 .date-2026 {
+  display: none;
+}
+
+html.is-2027 .year-2027,
+html.is-2027 .date-2027 {
+  display: inline;
+}
+
+/* Seasonal banner slot: sits directly under <body>, above the header.
+   Empty and hidden until approved wording is put inside it; from then on
+   seasonal.js reveals it for its date window. */
+#site-banner {
+  display: block;
+  padding: 12px 20px;
+  text-align: center;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--primary);
+}
+
+#site-banner a {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+#site-banner[hidden] {
+  display: none;
+}
+
 /* ======================================================
    HEADER
 ====================================================== */
@@ -261,8 +301,8 @@ a:visited {
 
 /* Logo (small but noticeable) */
 .site-logo img {
-  height: 44px;              /* noticeable, not dominating */
-  width: auto;
+  height: 48px;              /* the mark alone, so it stays sharp at this size */
+  width: 48px;
   object-fit: contain;
   /* The logo artwork is dark blue on white. Giving it a white, slightly
      rounded plate means it reads as a badge in dark mode instead of a
@@ -460,7 +500,8 @@ a:visited {
   }
 
   .site-logo img {
-    height: 40px;
+    height: 44px;
+    width: 44px;
   }
 
   .site-nav .container {
@@ -546,6 +587,24 @@ a:visited {
 .whatsnew-more .whatsnew-list {
   margin-top: 14px;
   margin-bottom: 0;
+}
+
+/* The dialog's button is styled here so it looks the same on every page,
+   including the pages that do not load their own button styles. */
+.whatsnew-actions .btn-main {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font: inherit;
+  font-weight: 700;
+  color: #ffffff;
+  background-color: var(--primary);
+  cursor: pointer;
+}
+
+.whatsnew-actions .btn-main:hover {
+  filter: brightness(1.08);
 }
 
 .whatsnew-actions {

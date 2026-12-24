@@ -128,3 +128,41 @@
     padding: 22px;
   }
 }
+
+/* ======================================================
+   COMING SOON BANNER
+====================================================== */
+.courses-coming-soon {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-left: 6px solid var(--primary);
+  border-radius: 16px;
+  padding: 24px 26px;
+  margin-bottom: 40px;
+}
+
+.coming-soon-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background-color: rgba(37, 99, 235, 0.12);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  margin-bottom: 12px;
+}
+
+.courses-coming-soon h2 {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.courses-coming-soon p {
+  margin-bottom: 0;
+}
+
+.courses-page > h2 {
+  margin-bottom: 20px;
+}

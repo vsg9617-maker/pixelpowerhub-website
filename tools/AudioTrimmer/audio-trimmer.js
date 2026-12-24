@@ -102,7 +102,8 @@
                 const ctx = new AudioContext();
                 const arrayBuffer = await trimmedBlob.arrayBuffer();
                 const decoded = await ctx.decodeAudioData(arrayBuffer);
-                finalBlob = await bufferToMp3(decoded);
+                const bitrate = parseInt(document.getElementById('mp3Bitrate').value, 10) || 192;
+                finalBlob = await bufferToMp3(decoded, bitrate);
                 ctx.close();
             } catch (err) {
                 status.innerText = "MP3 export is unavailable right now. Choose WAV format and save again.";
@@ -117,6 +118,13 @@
         a.click();
         status.innerText = "File saved successfully!";
     }
+
+    // Show the quality choice only when MP3 is the chosen output.
+    const exportFormat = document.getElementById('exportFormat');
+    const bitrateField = document.getElementById('bitrateField');
+    exportFormat.addEventListener('change', function () {
+        bitrateField.hidden = exportFormat.value !== 'mp3';
+    });
 
     // The MP3 encoder is a 156 KB library that is only needed when someone
     // actually exports an MP3, so it is loaded on demand from this site
@@ -161,11 +169,11 @@
         return new Blob([view], { type: "audio/wav" });
     }
 
-    async function bufferToMp3(audioBuffer) {
+    async function bufferToMp3(audioBuffer, bitrate) {
         // Stereo files used to be exported as mono because only channel 0 was
         // ever encoded. Both channels are encoded now when the source has two.
         const channelCount = Math.min(2, audioBuffer.numberOfChannels);
-        const encoder = new lamejs.Mp3Encoder(channelCount, audioBuffer.sampleRate, 128);
+        const encoder = new lamejs.Mp3Encoder(channelCount, audioBuffer.sampleRate, bitrate || 192);
         const left = audioBuffer.getChannelData(0);
         const right = channelCount > 1 ? audioBuffer.getChannelData(1) : null;
         const mp3 = [];

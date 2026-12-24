@@ -22,14 +22,30 @@
 <script async="" crossorigin="anonymous" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5034400075369858"></script>
 <meta content="Trim audio files directly in your browser with Pixel Power Hub's free, accessible Audio Trimmer — no installation needed." name="description"/><link href="https://pixelpowerhub.in/tools/AudioTrimmer/" rel="canonical"/><meta content="Audio Trimmer — Pixel Power Hub" property="og:title"/><meta content="Trim audio files directly in your browser with Pixel Power Hub's free, accessible Audio Trimmer — no installation needed." property="og:description"/><meta content="website" property="og:type"/><meta content="https://pixelpowerhub.in/tools/AudioTrimmer/" property="og:url"/><meta content="Pixel Power Hub" property="og:site_name"/><meta content="https://pixelpowerhub.in/assets/images/logo-og.png" property="og:image"/><meta content="summary" name="twitter:card"/><meta content="Audio Trimmer — Pixel Power Hub" name="twitter:title"/><meta content="Trim audio files directly in your browser with Pixel Power Hub's free, accessible Audio Trimmer — no installation needed." name="twitter:description"/><meta content="https://pixelpowerhub.in/assets/images/logo-og.png" name="twitter:image"/><link href="../../assets/images/favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
 <link href="../../assets/images/apple-touch-icon.png" rel="apple-touch-icon"/>
+<script>
+/* Year switch. The footer year and the privacy policy's effective date change
+   by themselves on 1 January 2027, using the visitor's own clock. The class is
+   set here, in the head, before anything is drawn, so the page never shows the
+   wrong year and then flickers to the right one. With JavaScript off, the
+   markup still says 2026, which is correct until that date. */
+(function () {
+  try {
+    if (new Date() >= new Date(2027, 0, 1, 0, 0, 0)) {
+      document.documentElement.classList.add('is-2027');
+    }
+  } catch (e) { /* very old browser: the 2026 fallback stays */ }
+})();
+</script>
 </head>
-<body><a class="skip-link" href="#main-content">Skip to main content</a>
+<body>
+<!-- Seasonal banner hook: nothing is shown here until a banner is enabled in assets/js/seasonal.js -->
+<div hidden="" id="site-banner"></div><a class="skip-link" href="#main-content">Skip to main content</a>
 <!-- ================= HEADER ================= -->
 <header class="site-header">
 <div class="container">
 <div class="site-logo">
 <a href="../../">
-<img alt="Pixel Power Hub Logo" height="44" src="../../assets/images/logo.png" width="66"/>
+<img alt="Pixel Power Hub home page" height="48" src="../../assets/images/logo-mark.png" width="48"/>
 </a>
 </div>
 <div class="site-title">
@@ -53,13 +69,14 @@
 <li>Click Play to listen to the audio preview.</li>
 <li>Move to the start point and click <strong>Set Start</strong>.</li>
 <li>Move to the end point and click <strong>Set End</strong>.</li>
-<li>Click <strong>Trim</strong>, then select your format and <strong>Save</strong>.</li>
+<li>Click <strong>Trim</strong>, then choose WAV or MP3 and <strong>Save</strong>.</li>
+<li>Supported inputs: MP3, WAV, M4A, AAC, OGG, OPUS and FLAC, plus any other audio format your browser can play.</li>
 </ol>
 </section>
 <!-- Tool -->
 <section class="tool-card">
 <div class="file-input-wrapper">
-<input accept="audio/*" id="audioFile" type="file"/>
+<input accept=".mp3,.wav,.m4a,.aac,.ogg,.oga,.opus,.flac,audio/*" id="audioFile" type="file"/>
 </div>
 <div id="editor" style="display:none;">
 <audio controls="" id="mainAudio"></audio>
@@ -78,10 +95,21 @@
 <h3>Preview Trimmed Audio</h3>
 <audio controls="" id="previewAudio"></audio>
 <div class="save-controls">
+<div class="save-field">
+<label for="exportFormat">Output format</label>
 <select id="exportFormat">
-<option value="wav">WAV Format</option>
-<option value="mp3">MP3 Format</option>
+<option value="wav">WAV (lossless)</option>
+<option value="mp3">MP3</option>
 </select>
+</div>
+<div class="save-field" hidden="" id="bitrateField">
+<label for="mp3Bitrate">MP3 quality</label>
+<select id="mp3Bitrate">
+<option value="128">128 kbps (smaller file)</option>
+<option selected="" value="192">192 kbps (recommended)</option>
+<option value="320">320 kbps (best quality)</option>
+</select>
+</div>
 <button class="btn btn-trim" onclick="handleSave()">Save File</button>
 </div>
 </div>
@@ -95,10 +123,11 @@
 <nav aria-label="Footer navigation">
 <h3>Quick Links</h3><ul class="nav-list"><li><a href="../../contact/">Contact Us</a></li><li><a href="../../faqs/">FAQs</a></li><li><a href="../../whats-new/">What's New</a></li><li><a href="../../accessibility/">Accessibility Statement</a></li><li><a href="../../privacy-policy/">Privacy Policy</a></li><li><a href="../../terms/">Terms of Use</a></li></ul>
 </nav>
-<p>Copyright © 2024 - 2026 Pixel Power Hub. All rights reserved.</p>
+<p>Copyright © 2024 - <span class="year-2026">2026</span><span class="year-2027">2027</span> Pixel Power Hub. All rights reserved.</p>
 </div>
 </footer>
 <!-- JS UNCHANGED -->
 <script src="audio-trimmer.js"></script>
-<script src="../../assets/js/theme.js"></script><script src="../../assets/js/whats-new-data.js"></script><script src="../../assets/js/whats-new.js"></script></body>
+<script src="../../assets/js/theme.js"></script><script src="../../assets/js/whats-new-data.js"></script><script src="../../assets/js/whats-new.js"></script><script src="../../assets/js/seasonal.js"></script>
+</body>
 </html>

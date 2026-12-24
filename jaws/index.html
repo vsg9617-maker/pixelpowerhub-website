@@ -8,6 +8,20 @@
 <link href="https://pixelpowerhub.in/courses/jaws-accessibility-training.html" rel="canonical"/>
 <meta content="0; url=../courses/jaws-accessibility-training.html" http-equiv="refresh"/>
 <script>location.replace('../courses/jaws-accessibility-training.html');</script>
+<script>
+/* Year switch. The footer year and the privacy policy's effective date change
+   by themselves on 1 January 2027, using the visitor's own clock. The class is
+   set here, in the head, before anything is drawn, so the page never shows the
+   wrong year and then flickers to the right one. With JavaScript off, the
+   markup still says 2026, which is correct until that date. */
+(function () {
+  try {
+    if (new Date() >= new Date(2027, 0, 1, 0, 0, 0)) {
+      document.documentElement.classList.add('is-2027');
+    }
+  } catch (e) { /* very old browser: the 2026 fallback stays */ }
+})();
+</script>
 </head>
 <body>
 <p>This page has moved to <a href="../courses/jaws-accessibility-training.html">JAWS Accessibility Training</a>.</p>

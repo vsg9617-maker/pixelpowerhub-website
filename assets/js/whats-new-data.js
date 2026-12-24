@@ -8,16 +8,41 @@
      taps "Show more" inside the popup itself, and on the dedicated
      /whats-new/ page for anyone who wants to read it in full later.
 
-   We're keeping this all under v1.5 for now — it was never actually
-   finished/published as a standalone release, so new work keeps
-   landing in the same entry instead of bumping the version number.
-   Bump WHATS_NEW_LATEST_VERSION only once v1.5 is genuinely done and
-   you want the popup to resurface for everyone who dismissed it.
+   The newest entry is what the popup shows. Bumping the version below
+   makes the popup appear again for everyone who dismissed an earlier
+   one, which is exactly what v2.0 is meant to do.
 ====================================================== */
 
-const WHATS_NEW_LATEST_VERSION = "v1.5";
+const WHATS_NEW_LATEST_VERSION = "v2.0";
 
 const WHATS_NEW_ENTRIES = [
+  {
+    version: "v2.0",
+    date: "December 2026",
+    title: "A faster, clearer site built around screen readers",
+    highlights: [
+      "Every page and every tool went through an accessibility pass: named links, spoken results, visible focus, stronger contrast, one heading per page.",
+      "Audio Trimmer accepts MP3, WAV, M4A, AAC, OGG and FLAC, lets you pick the MP3 bitrate, and MP3 export works again.",
+      "Blogs now sort and filter, Courses shows what is coming next plus past courses, and the Privacy Policy has been rewritten."
+    ],
+    items: [
+      "Audio Trimmer: MP3 export was broken on the live site because our own security policy blocked the encoder. Fixed, and the encoder now loads only when you actually save an MP3.",
+      "Audio Trimmer: accepts MP3, WAV, M4A, AAC, OGG, OPUS and FLAC, plus anything else your browser can play. Stereo recordings export as stereo instead of mono, and a file that cannot be read says so instead of hanging.",
+      "Age Calculator: fixed a bug that reported negative days for birthdays at the end of a month (born 31 January, checked on 1 March).",
+      "Password Generator and every other tool now report results, errors and progress through a live region, so a screen reader says what happened.",
+      "Contact page: the six identical \"Click here\" links now say where each one goes.",
+      "WhatsApp registration: form errors are announced, the field that needs fixing takes focus, and the confirmation box is a real dialog that Escape closes.",
+      "WhatsApp registration: contrast fixed across the page, with a skip link, a main landmark and a link back to the site.",
+      "Blogs: sort and filter at the top, newest first, with reading time on every article.",
+      "Courses: a \"Coming soon\" notice for the next batch, and a full list of previous courses with their details.",
+      "Privacy Policy: rewritten in full, with the analytics and advertising we actually use named, and an effective date you can see.",
+      "Faster: the logo went from 257 KB to 13 KB, links no longer bounce through a redirect, and CSS, JavaScript and images are compressed and cached.",
+      "A favicon finally exists, and the 404 page keeps its styling wherever it appears.",
+      "FAQs and Terms are now linked from every page instead of being reachable only by typing the address.",
+      "The sitemap no longer lists a course page that did not exist, and now includes the real one.",
+      "Footer copyright now reads 2024 to 2027."
+    ]
+  },
   {
     version: "v1.5",
     date: "July 2026",
